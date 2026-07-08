@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto Intelligence Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090F;--surface:#111118;--s2:#18181F;--s3:#1E1E27;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --gold:#0EA5C9;--gold2:#7DD3EA;--gd:rgba(14,165,201,0.12);--gd2:rgba(14,165,201,0.06);
+  --text:#F0EEE8;--t2:#9B9890;--t3:#5A5855;
+  --green:#1D9E75;--gbg:rgba(29,158,117,0.12);
+  --blue:#185FA5;--bbg:rgba(24,95,165,0.12);
+  --red:#E24B4A;--rbg:rgba(226,75,74,0.12);
+  --purple:#534AB7;--pbg:rgba(83,74,183,0.12);
+  --amber:#BA7517;--abg:rgba(186,117,23,0.12);
+}
+body.light{
+  --bg:#F4F3EF;--surface:#FFFFFF;--s2:#EEECEA;--s3:#E5E3DF;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.15);
+  --gold:#0284A8;--gold2:#0369A1;--gd:rgba(2,132,168,0.1);--gd2:rgba(2,132,168,0.05);
+  --text:#1A1917;--t2:#5A5855;--t3:#9B9890;
+  --green:#157A5A;--gbg:rgba(21,122,90,0.1);
+  --blue:#1054A0;--bbg:rgba(16,84,160,0.1);
+  --red:#C73D3C;--rbg:rgba(199,61,60,0.1);
+  --purple:#4338A0;--pbg:rgba(67,56,160,0.1);
+  --amber:#9A6010;--abg:rgba(154,96,16,0.1);
+}
+body.light header{background:rgba(244,243,239,0.96);}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(14,165,201,0.018) 1px,transparent 1px),linear-gradient(90deg,rgba(14,165,201,0.018) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
+.theme-btn{display:flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--border2);border-radius:8px;background:var(--s2);color:var(--t2);font-size:11px;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all .2s;letter-spacing:.03em;flex-shrink:0}
+.theme-btn:hover{border-color:var(--gold);color:var(--gold)}
+.glow{position:fixed;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(14,165,201,0.05) 0%,transparent 65%);top:-300px;left:-200px;pointer-events:none;z-index:0}
+.glow2{position:fixed;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(83,74,183,0.06) 0%,transparent 65%);bottom:-150px;right:-150px;pointer-events:none;z-index:0}
+.w{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* HEADER */
+header{border-bottom:1px solid var(--border);background:rgba(9,9,15,0.96);backdrop-filter:blur(16px);position:sticky;top:0;z-index:200}
+.hi{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.lm{width:30px;height:30px;border:1.5px solid var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--gold)}
+.lt{font-family:'Playfair Display',serif;font-size:15px;font-weight:500;color:var(--text)}
+.lt span{color:var(--gold)}
+.hm{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);letter-spacing:.06em}
+
+/* HERO */
+.hero{padding:60px 0 40px;text-align:center}
+.htag{display:inline-flex;align-items:center;gap:6px;background:var(--gd);border:1px solid rgba(14,165,201,0.2);border-radius:999px;padding:4px 14px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:.07em;margin-bottom:20px}
+.htag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);animation:p 2s ease-in-out infinite}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.2}}
+h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,58px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:14px}
+h1 em{color:var(--gold);font-style:normal}
+.hsub{font-size:15px;color:var(--t2);line-height:1.6;max-width:500px;margin:0 auto 32px}
+.stats{display:flex;justify-content:center;border:1px solid var(--border);border-radius:12px;overflow:hidden;max-width:560px;margin:0 auto}
+.si{flex:1;padding:14px;text-align:center;border-right:1px solid var(--border)}
+.si:last-child{border-right:none}
+.sn{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:500;color:var(--gold);display:block}
+.sl{font-size:10px;color:var(--t3);margin-top:2px;letter-spacing:.03em}
+
+/* CONTROLS */
+.ctrl{padding:32px 0 16px}
+.sw{position:relative;margin-bottom:16px}
+.sw::before{content:'⌕';position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:14px;pointer-events:none;z-index:1}
+#srch{width:100%;padding:11px 16px 11px 40px;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s}
+#srch:focus{border-color:rgba(14,165,201,0.35)}
+#srch::placeholder{color:var(--t3)}
+.flts{display:flex;flex-wrap:wrap;gap:6px}
+.fb{padding:5px 13px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--t2);font-size:11px;font-family:'Inter',sans-serif;cursor:pointer;transition:all .15s;letter-spacing:.02em}
+.fb:hover{border-color:var(--border2);color:var(--text)}
+.fb.on{background:var(--gd);border-color:rgba(14,165,201,0.3);color:var(--gold);font-weight:500}
+.rm{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);letter-spacing:.05em;padding:14px 0 8px}
+.rm span{color:var(--gold)}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;padding-bottom:80px}
+
+/* CARD */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s;animation:fu .35s ease-out forwards;opacity:0;display:flex;flex-direction:column;gap:0;position:relative;overflow:hidden}
+.card::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(14,165,201,0.04) 0%,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after{opacity:1}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.card:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,0.3)}
+.card.hidden{display:none!important}
+.ch{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;gap:8px}
+.cnum{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);letter-spacing:.06em;flex-shrink:0;margin-top:2px}
+.cbdgs{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.cbdg{font-size:10px;padding:2px 8px;border-radius:999px;font-weight:500;letter-spacing:.03em}
+.ct{font-family:'Playfair Display',serif;font-size:15px;font-weight:500;color:var(--text);line-height:1.3;margin-bottom:7px}
+.cd{font-size:12px;color:var(--t2);line-height:1.55;margin-bottom:14px}
+.preview-area{height:70px;border-radius:8px;background:var(--s2);border:1px solid var(--border);margin-bottom:14px;overflow:hidden;position:relative;flex-shrink:0}
+.cf{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid var(--border);margin-top:auto}
+.ctags{display:flex;flex-wrap:wrap;gap:3px}
+.ctag{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);padding:2px 5px;background:rgba(255,255,255,0.04);border-radius:4px}
+.obtn{display:flex;align-items:center;gap:4px;padding:6px 12px;background:var(--gd);border:1px solid rgba(14,165,201,0.2);border-radius:8px;color:var(--gold);font-size:10px;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all .15s;white-space:nowrap;flex-shrink:0;letter-spacing:.03em}
+.obtn:hover{background:rgba(14,165,201,0.2);border-color:rgba(14,165,201,0.4)}
+
+/* MODAL */
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:500;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(8px)}
+#overlay.show{opacity:1;pointer-events:all}
+#modal{background:var(--surface);border:1px solid var(--border2);border-radius:18px;width:min(760px,94vw);max-height:88vh;overflow:hidden;display:flex;flex-direction:column;transform:translateY(20px) scale(.97);transition:transform .3s cubic-bezier(.34,1.3,.64,1)}
+#overlay.show #modal{transform:translateY(0) scale(1)}
+.mh{display:flex;align-items:flex-start;justify-content:space-between;padding:20px 22px 16px;border-bottom:1px solid var(--border)}
+.mh-left{flex:1}
+.mh-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);letter-spacing:.06em;margin-bottom:6px}
+.mh-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:500;color:var(--text);line-height:1.2;margin-bottom:8px}
+.mh-bdgs{display:flex;gap:6px;flex-wrap:wrap}
+.mclose{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--t2);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;margin-left:12px}
+.mclose:hover{border-color:var(--border2);color:var(--text)}
+.mbody{flex:1;overflow-y:auto;padding:20px 22px}
+.mfooter{padding:14px 22px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mfdesc{font-size:12px;color:var(--t3)}
+.cpbtn{display:flex;align-items:center;gap:6px;padding:8px 16px;background:var(--gd);border:1px solid rgba(14,165,201,0.2);border-radius:9px;color:var(--gold);font-size:11px;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all .15s;letter-spacing:.03em}
+.cpbtn:hover{background:rgba(14,165,201,0.2);border-color:rgba(14,165,201,0.4)}
+.cpbtn.ok{background:var(--gbg);border-color:rgba(29,158,117,0.3);color:var(--green)}
+
+/* INTERACTIVE ELEMENTS inside modal */
+.mi-section{margin-bottom:20px}
+.mi-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+.scen-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.sbtn{padding:5px 12px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--t2);font-size:11px;font-family:'Inter',sans-serif;cursor:pointer;transition:all .15s}
+.sbtn.on{font-weight:500;border-color:transparent}
+.slider-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.slider-row label{font-size:12px;color:var(--t2);white-space:nowrap;flex-shrink:0}
+.slider-row input[type=range]{flex:1}
+.slider-row .val{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:var(--gold);min-width:44px;text-align:right;flex-shrink:0}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px}
+.sc{background:var(--s2);border-radius:8px;padding:10px 12px;text-align:center}
+.sc .v{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:500;display:block;transition:all .3s}
+.sc .l{font-size:10px;color:var(--t3);margin-top:2px}
+.chart-wrap{position:relative;border-radius:10px;overflow:hidden;background:var(--s2);border:1px solid var(--border);margin-bottom:14px}
+.info-card{background:var(--s2);border-radius:10px;padding:13px 15px;font-size:12px;color:var(--t2);line-height:1.6;min-height:44px;transition:all .3s}
+.info-card strong{color:var(--text);font-weight:500}
+.feat-list{display:flex;flex-direction:column;gap:5px}
+.feat{display:flex;align-items:flex-start;gap:6px;font-size:12px;color:var(--t2);line-height:1.5}
+.feat::before{content:'→';color:var(--gold);opacity:.6;flex-shrink:0;font-size:10px;margin-top:2px}
+.pro-con-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc-col p{font-size:10px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.pc-item{display:flex;align-items:flex-start;gap:5px;font-size:11px;color:var(--t2);line-height:1.4;padding:3px 0}
+.pc-icon{width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;flex-shrink:0;margin-top:1px}
+.phase-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pbtn{padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--t2);font-size:11px;font-family:'Inter',sans-serif;cursor:pointer;transition:all .15s;text-align:left}
+.pbtn:hover{border-color:var(--border2);color:var(--text)}
+.pbtn.on{border-width:1.5px;font-weight:500}
+.cycle-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.cycle-cell{border-radius:8px;padding:10px;text-align:center;border:1px solid var(--border)}
+.cycle-cell .cy{font-size:10px;font-weight:500;margin-bottom:3px}
+.cycle-cell .cv{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t2)}
+.era-btns{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.ebtn{padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--t2);font-size:10px;cursor:pointer;transition:all .15s;font-family:'JetBrains Mono',monospace;letter-spacing:.03em}
+.ebtn.on{border-color:rgba(14,165,201,0.4);color:var(--gold);background:var(--gd)}
+.mech-item{display:flex;align-items:flex-start;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.mech-item:last-child{border-bottom:none}
+.mrank{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0;margin-top:2px}
+.mech-body{flex:1}
+.mech-title{font-size:12px;font-weight:500;color:var(--text);margin-bottom:2px}
+.mech-sub{font-size:11px;color:var(--t2)}
+.mech-det{font-size:11px;color:var(--t2);line-height:1.55;display:none;margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
+.toggle-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:10px;border:1px solid var(--border);cursor:pointer;transition:all .15s;font-family:'JetBrains Mono',monospace;letter-spacing:.03em;color:var(--t2);background:transparent}
+.toggle-chip.on{border-color:rgba(226,75,74,0.4);color:var(--red);background:var(--rbg)}
+.toggle-chip.on2{border-color:rgba(29,158,117,0.4);color:var(--green);background:var(--gbg)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--s2);border:1px solid var(--border2);border-radius:10px;padding:11px 15px;font-size:12px;color:var(--text);display:flex;align-items:center;gap:8px;z-index:1000;transform:translateY(60px);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+.tdot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0}
+footer{border-top:1px solid var(--border);padding:28px 0}
+.fi{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.ft{font-size:11px;color:var(--t3)}
+@media(max-width:600px){.stats{flex-wrap:wrap}.si{min-width:50%}.grid{grid-template-columns:1fr}h1{font-size:28px}.cycle-row{grid-template-columns:1fr 1fr}.pro-con-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="glow2"></div>
+
+<header><div class="w hi">
+  <div class="logo"><div class="lm">C</div><span class="lt">Crypto <span>Intelligence</span> Hub</span></div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <span class="hm">15 INTERACTIVE VISUALIZATIONS · APR 2026</span>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">&#9788; Light</button>
+  </div>
+</div></header>
+
+<main><div class="w">
+  <section class="hero">
+    <div class="htag">Knowledge Base · One Conversation</div>
+    <h1>Every Chart.<br><em>Fully Interactive.</em></h1>
+    <p class="hsub">15 visualizations from a single conversation. Click any card to explore its live data, sliders, and charts — then copy the prompt to rebuild the full version in Claude.</p>
+    <div class="stats">
+      <div class="si"><span class="sn">15</span><div class="sl">Visualizations</div></div>
+      <div class="si"><span class="sn">6</span><div class="sl">Categories</div></div>
+      <div class="si"><span class="sn" id="intCount">10</span><div class="sl">Interactive</div></div>
+      <div class="si"><span class="sn">2026</span><div class="sl">Up to date</div></div>
+    </div>
+  </section>
+
+  <section class="ctrl">
+    <div class="sw"><input type="text" id="srch" placeholder="Search by title, topic, or tag..." oninput="doFilter()"></div>
+    <div class="flts" id="flts">
+      <button class="fb on" onclick="setF('all',this)">All (15)</button>
+      <button class="fb" onclick="setF('crypto-history',this)">Crypto History</button>
+      <button class="fb" onclick="setF('bitcoin',this)">Bitcoin</button>
+      <button class="fb" onclick="setF('xrp',this)">XRP</button>
+      <button class="fb" onclick="setF('fourth-turning',this)">Fourth Turning</button>
+      <button class="fb" onclick="setF('fundamentals',this)">Fundamentals</button>
+    </div>
+    <div class="rm"><span id="rcount">15</span> visualizations · click any card to explore</div>
+  </section>
+
+  <div class="grid" id="grid"></div>
+</div></main>
+
+<footer><div class="w fi">
+  <span class="ft">April 2026</span>
+  <span class="ft" style="font-family:'JetBrains Mono',monospace;letter-spacing:.05em">CRYPTO INTELLIGENCE HUB v2.0</span>
+</div></footer>
+
+<div id="overlay" onclick="closeIfOut(event)">
+  <div id="modal">
+    <div class="mh">
+      <div class="mh-left">
+        <div class="mh-num" id="m-num"></div>
+        <div class="mh-title" id="m-title"></div>
+        <div class="mh-bdgs" id="m-bdgs"></div>
+      </div>
+      <button class="mclose" onclick="closeModal()">✕</button>
+    </div>
+    <div class="mbody" id="m-body"></div>
+    <div class="mfooter">
+      <span class="mfdesc">Paste this prompt into Claude to rebuild the full interactive version</span>
+      <button class="cpbtn" id="cpbtn" onclick="copyPr()">Copy prompt ↗</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"><div class="tdot"></div><span id="tmsg">Copied</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const CAT={
+  'crypto-history':{l:'Crypto History',bg:'rgba(83,74,183,0.15)',c:'#8F88DD'},
+  'bitcoin':{l:'Bitcoin',bg:'rgba(186,117,23,0.15)',c:'#EF9F27'},
+  'xrp':{l:'XRP',bg:'rgba(24,95,165,0.15)',c:'#378ADD'},
+  'fourth-turning':{l:'Fourth Turning',bg:'rgba(226,75,74,0.15)',c:'#E87776'},
+  'fundamentals':{l:'Fundamentals',bg:'rgba(29,158,117,0.15)',c:'#1D9E75'},
+};
+
+const CARDS=[
+{num:'01',title:'Crypto History Timeline',cat:'crypto-history',
+ desc:'All 7 eras from Genesis (2008) to Now (2026) — click any era to explore its key events.',
+ tags:['#bitcoin','#history','#timeline'],interactive:true,
+ prompt:'Rebuild the Crypto History Timeline — all 7 eras from 2008 to 2026 with clickable events, tags for Bull/Bear/Tech/Law/Pending, and analogies for each event.',
+ build:(el)=>{
+  const eras=[
+   {id:'genesis',l:'Genesis 2008–12',c:'#534AB7',events:[{t:'Whitepaper',y:'Oct 2008',tag:'Tech',d:'Satoshi published the blueprint for a decentralised peer-to-peer cash system. The founding document of the entire crypto industry.'},
+    {t:'Genesis block',y:'Jan 2009',tag:'Tech',d:'Block 0 mined. Embedded message: "Chancellor on brink of second bailout for banks." Bitcoin goes live.'},
+    {t:'Pizza Day',y:'May 2010',tag:'Milestone',d:'10,000 BTC for two pizzas — first real-world Bitcoin transaction. Those coins peaked at ~$1.09 billion in value.'},
+    {t:'1st Halving',y:'Nov 2012',tag:'Tech',d:'Reward halved 50→25 BTC. Price was ~$12. Validated the deflationary design — then surged 90x over the next year.'}]},
+   {id:'wild',l:'Wild West 2013–16',c:'#E24B4A',events:[{t:'Mt. Gox collapse',y:'Feb 2014',tag:'Crash',d:'850,000 BTC vanished. The exchange handled 70% of all Bitcoin trades. Price fell from $900 to $300.'},
+    {t:'Ethereum launch',y:'Jul 2015',tag:'Tech',d:'Smart contracts introduced. If Bitcoin is a calculator, Ethereum is a programmable smartphone. Unlocked DeFi, NFTs, and dApps.'},
+    {t:'The DAO Hack',y:'Jun 2016',tag:'Crash',d:'$60M stolen. Led to the Ethereum hard fork — creating ETH and ETC. Proved "code is law" has real consequences.'}]},
+   {id:'mania',l:'Mania 2017',c:'#BA7517',events:[{t:'ICO boom',y:'2017',tag:'Bull',d:'Billions flowed into Initial Coin Offerings. Most were vaporware. The first great retail mania was building.'},
+    {t:'$20,000 ATH',y:'Dec 2017',tag:'Bull',d:'Bitcoin hits $20K. CME futures launch. Every family dinner included crypto talk. The peak of the first great retail mania.'}]},
+   {id:'defi',l:'DeFi Era 2020–21',c:'#1D9E75',events:[{t:'DeFi Summer',y:'Summer 2020',tag:'Tech',d:'Uniswap, Aave, Compound explode. Self-running financial protocols paying 100%+ APY. Programmable finance arrived.'},
+    {t:'$69K ATH',y:'Nov 2021',tag:'Bull',d:'Total crypto market cap: $3 trillion. El Salvador adopts Bitcoin as legal tender. Biggest bull market ever by dollar value.'}]},
+   {id:'crash',l:'Crash 2022',c:'#E24B4A',events:[{t:'Terra/Luna collapse',y:'May 2022',tag:'Crash',d:'$40B gone in 72 hours. LUNA from $80 to near zero. The algorithmic stablecoin experiment failed catastrophically.'},
+    {t:'FTX collapses',y:'Nov 2022',tag:'Crash',d:'Sam Bankman-Fried\'s $32B exchange collapsed in a week. $8B in customer funds stolen. SBF convicted.'}]},
+   {id:'trump',l:'Trump Era 2025',c:'#534AB7',events:[{t:'Bitcoin ETF approved',y:'Jan 2024',tag:'Law',d:'SEC approves 11 spot Bitcoin ETFs from BlackRock, Fidelity. $10B+ flowed in within weeks. Crypto legitimised.'},
+    {t:'GENIUS Act signed',y:'Jul 2025',tag:'Law',d:'First major US crypto law ever. Stablecoins must be 100% reserve-backed. Signed July 18, 2025.'},
+    {t:'$109K ATH',y:'Jan 2025',tag:'Bull',d:'Bitcoin hits $109,000 after Trump\'s election and Strategic Bitcoin Reserve executive order.'}]},
+  ];
+  let activeEra=0;
+  const tagC={Tech:'#534AB7',Crash:'#E24B4A',Bull:'#1D9E75',Law:'#BA7517',Milestone:'#888780'};
+  const tagBg={Tech:'rgba(83,74,183,0.15)',Crash:'rgba(226,75,74,0.15)',Bull:'rgba(29,158,117,0.15)',Law:'rgba(186,117,23,0.15)',Milestone:'rgba(136,135,128,0.15)'};
+  function render(){
+   const era=eras[activeEra];
+   el.innerHTML=`
+    <div class="mi-label">Select era</div>
+    <div class="era-btns" id="era-btns">${eras.map((e,i)=>`<button class="ebtn${i===activeEra?' on':''}" onclick="window._setEra(${i})" style="${i===activeEra?'border-color:'+e.c+'44;color:'+e.c+';background:'+e.c+'15':''}">
+    ${e.l}</button>`).join('')}</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+    ${era.events.map(ev=>`<div style="background:var(--s2);border-radius:9px;padding:11px 14px;border:1px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:5px;flex-wrap:wrap">
+        <span style="font-size:13px;font-weight:500;color:var(--text)">${ev.t}</span>
+        <span style="font-size:10px;padding:2px 7px;border-radius:999px;font-weight:500;background:${tagBg[ev.tag]};color:${tagC[ev.tag]}">${ev.tag}</span>
+        <span style="font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace">${ev.y}</span>
+      </div>
+      <p style="font-size:12px;color:var(--t2);line-height:1.55;margin:0">${ev.d}</p>
+    </div>`).join('')}
+    </div>
+   `;
+  }
+  window._setEra=(i)=>{activeEra=i;render();};
+  render();
+ }
+},
+
+{num:'02',title:'Complete Crypto Timeline (Updated)',cat:'crypto-history',
+ desc:'Every major event from 2008 to 2026 — filter by type to see only crashes, laws, or bull runs.',
+ tags:['#regulation','#2025','#2026'],interactive:true,
+ prompt:'Rebuild the Complete Updated Crypto Timeline from 2008 to 2026 including Bitcoin ETF, Strategic Bitcoin Reserve, Bybit hack, GENIUS Act, CLARITY Act, Liberation Day crash, and all pending legislation.',
+ build:(el)=>{
+  const evs=[
+   {y:'Oct 2008',t:'Bitcoin whitepaper',type:'tech',p:'$0'},
+   {y:'Jan 2009',t:'Genesis block mined',type:'tech',p:'$0'},
+   {y:'May 2010',t:'Bitcoin Pizza Day',type:'bull',p:'$0.003'},
+   {y:'Feb 2014',t:'Mt. Gox collapses',type:'crash',p:'$900→$300'},
+   {y:'Jul 2015',t:'Ethereum launches',type:'tech',p:'$0.75'},
+   {y:'Dec 2017',t:'Bitcoin ATH $20,000',type:'bull',p:'$20,000'},
+   {y:'Dec 2018',t:'Crypto winter bottom',type:'crash',p:'$3,200'},
+   {y:'Nov 2021',t:'Bitcoin ATH $69,000',type:'bull',p:'$69,000'},
+   {y:'May 2022',t:'Terra/Luna collapse',type:'crash',p:'$80→$0'},
+   {y:'Nov 2022',t:'FTX collapses',type:'crash',p:'$20K→$16K'},
+   {y:'Jan 2024',t:'Bitcoin spot ETF approved',type:'law',p:'$42K→$70K'},
+   {y:'Apr 2024',t:'4th halving 6.25→3.125 BTC',type:'tech',p:'$65K'},
+   {y:'Jan 2025',t:'Bitcoin ATH $109,000',type:'bull',p:'$109K'},
+   {y:'Feb 2025',t:'Bybit hack $1.5B stolen',type:'crash',p:'-20% from ATH'},
+   {y:'Mar 2025',t:'Strategic Bitcoin Reserve',type:'law',p:'$85K'},
+   {y:'Apr 2025',t:'Liberation Day crash -25%',type:'crash',p:'$80K→$60K'},
+   {y:'Jul 2025',t:'GENIUS Act signed',type:'law',p:'$4T mkt cap'},
+   {y:'Jul 2025',t:'CLARITY Act passes House',type:'law',p:'$107K'},
+   {y:'2026',t:'CLARITY Act — Senate pending',type:'pending',p:'TBD'},
+   {y:'2026',t:'BITCOIN Act 1M BTC plan',type:'pending',p:'TBD'},
+  ];
+  const tc={tech:'#534AB7',crash:'#E24B4A',bull:'#1D9E75',law:'#BA7517',pending:'#0EA5C9'};
+  const tbg={tech:'rgba(83,74,183,0.15)',crash:'rgba(226,75,74,0.15)',bull:'rgba(29,158,117,0.15)',law:'rgba(186,117,23,0.15)',pending:'rgba(14,165,201,0.15)'};
+  let active='all';
+  function render(){
+   const filtered=active==='all'?evs:evs.filter(e=>e.type===active);
+   el.innerHTML=`
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px">
+     ${['all','tech','bull','crash','law','pending'].map(f=>`<button class="toggle-chip${active===f?' on':''}" style="${active===f&&f!=='all'?'border-color:'+tc[f]+'44;color:'+tc[f]+';background:'+tbg[f]:active===f?'border-color:rgba(14,165,201,0.3);color:var(--gold);background:var(--gd)':''}" onclick="window._setEv('${f}')">${f==='all'?'All':f.charAt(0).toUpperCase()+f.slice(1)}</button>`).join('')}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;max-height:320px;overflow-y:auto;padding-right:4px">
+    ${filtered.map(e=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--s2);border-radius:8px;border:1px solid var(--border)">
+     <div style="width:8px;height:8px;border-radius:50%;background:${tc[e.type]};flex-shrink:0"></div>
+     <div style="flex:1;min-width:0">
+      <span style="font-size:12px;font-weight:500;color:var(--text)">${e.t}</span>
+      ${e.type==='pending'?'<span style="font-size:10px;padding:1px 6px;border-radius:999px;background:rgba(14,165,201,0.15);color:#0EA5C9;margin-left:6px">Pending</span>':''}
+     </div>
+     <div style="text-align:right;flex-shrink:0">
+      <div style="font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace">${e.y}</div>
+      <div style="font-size:10px;color:var(--t2)">${e.p}</div>
+     </div>
+    </div>`).join('')}
+    </div>
+   `;
+  }
+  window._setEv=(f)=>{active=f;render();};
+  render();
+ }
+},
+
+{num:'03',title:'Crypto Reading Library',cat:'fundamentals',
+ desc:'13 essential books — from Currency Wars to The Bitcoin Standard. Filter by category to find your next read.',
+ tags:['#books','#XRP','#currency-wars'],interactive:true,
+ prompt:'Rebuild the Crypto Reading Library with 14 books including Currency Wars and The Death of Money by Rickards, categorized with XRP connections highlighted.',
+ build:(el)=>{
+  const books=[
+   {t:'Currency Wars',a:'James Rickards',cat:'war',y:2011,d:'The macro foundation for understanding why XRP exists. Maps three historical currency wars and argues the world needs a neutral bridge currency — exactly what XRP was designed to be.',xrp:true},
+   {t:'The Death of Money',a:'James Rickards',cat:'war',y:2014,d:'Rickards argues the dollar\'s reserve status is fragile and a neutral bridge asset is needed. This is almost a case study for XRP\'s On-Demand Liquidity thesis.',xrp:true},
+   {t:'The Bitcoin Standard',a:'Saifedean Ammous',cat:'econ',y:2018,d:'The economic argument for Bitcoin as deflationary hard money. Essential for understanding the Bitcoin maximalist worldview that XRP must argue against.',xrp:false},
+   {t:'Cryptoassets',a:'Burniske & Tatar',cat:'econ',y:2017,d:'First framework treating XRP as a distinct utility token asset class separate from Bitcoin. Flow currency vs store of value — directly relevant.',xrp:true},
+   {t:'The Truth Machine',a:'Casey & Vigna',cat:'econ',y:2018,d:'Explores the $10T locked in nostro/vostro accounts — exactly the problem XRP\'s ODL solves. Essential context for the cross-border payment thesis.',xrp:true},
+   {t:'Mastering Bitcoin',a:'A. Antonopoulos',cat:'tech',y:2014,d:'The technical bible for Bitcoin. Understanding Bitcoin\'s PoW architecture makes XRP\'s federated consensus design trade-offs crystal clear.',xrp:false},
+   {t:'Blockchain Basics',a:'Daniel Drescher',cat:'tech',y:2017,d:'Jargon-free blockchain introduction. Essential foundation before reading technical works. Explains the XRP Ledger\'s Byzantine Agreement model clearly.',xrp:false},
+   {t:'The Network State',a:'Balaji Srinivasan',cat:'tech',y:2022,d:'Network states competing monetarily = cross-border settlement essential. XRP\'s neutral bridge role becomes obvious in this context.',xrp:true},
+   {t:'Technical Analysis',a:'John Murphy',cat:'ta',y:1999,d:'The bible of TA. RSI, MACD, chart patterns. XRP responds strongly to key MA levels and shows textbook Wyckoff patterns.',xrp:false},
+   {t:'Trading for a Living',a:'Dr. Alexander Elder',cat:'ta',y:1993,d:'Risk management and psychology. The 2% rule is essential for XRP\'s extreme volatility cycles.',xrp:false},
+   {t:'Japanese Candlestick Charting',a:'Steve Nison',cat:'ta',y:1991,d:'XRP\'s major reversals feature textbook candlestick patterns. 24/7 trading + retail participation makes this especially applicable.',xrp:false},
+   {t:'Blockchain Revolution',a:'Tapscott & Tapscott',cat:'supply',y:2016,d:'SWIFT processes $150T/year. Blockchain moves value as fast as information. XRP\'s 3-second settlement is the practical answer to this vision.',xrp:true},
+   {t:'The Creature from Jekyll Island',a:'G.E. Griffin',cat:'econ',y:1994,d:'Origins of the Federal Reserve. Explains the ideological divide: Bitcoin wants to replace the system; XRP wants better plumbing within it.',xrp:true},
+  ];
+  const cats={all:'All',war:'Currency Wars',econ:'Economics',tech:'Technical',ta:'Trading & TA',supply:'Supply Chain'};
+  const catC={war:'#E24B4A',econ:'#534AB7',tech:'#185FA5',ta:'#1D9E75',supply:'#BA7517'};
+  const catBg={war:'rgba(226,75,74,0.12)',econ:'rgba(83,74,183,0.12)',tech:'rgba(24,95,165,0.12)',ta:'rgba(29,158,117,0.12)',supply:'rgba(186,117,23,0.12)'};
+  let ac='all';
+  function render(){
+   const fl=ac==='all'?books:books.filter(b=>b.cat===ac);
+   el.innerHTML=`
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px">
+     ${Object.entries(cats).map(([k,v])=>`<button class="sbtn${ac===k?' on':''}" style="${ac===k&&k!=='all'?'background:'+catBg[k]+';border-color:'+catC[k]+'33;color:'+catC[k]:ac===k?'background:var(--gd);border-color:rgba(14,165,201,0.3);color:var(--gold)':''}" onclick="window._setBk('${k}')">${v}</button>`).join('')}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:7px;max-height:280px;overflow-y:auto;padding-right:4px">
+    ${fl.map(b=>`<div style="background:var(--s2);border-radius:9px;padding:10px 13px;border:1px solid var(--border)">
+     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+      <span style="font-size:12px;font-weight:500;color:var(--text)">${b.t}</span>
+      <div style="display:flex;gap:5px;align-items:center">
+       ${b.xrp?`<span style="font-size:10px;padding:2px 6px;border-radius:999px;background:rgba(29,158,117,0.15);color:#1D9E75;font-weight:500">XRP relevant</span>`:''}
+       <span style="font-size:10px;padding:2px 6px;border-radius:999px;background:${catBg[b.cat]};color:${catC[b.cat]}">${cats[b.cat]}</span>
+      </div>
+     </div>
+     <p style="font-size:11px;color:var(--t3);margin:0 0 4px;font-family:'JetBrains Mono',monospace">${b.a} · ${b.y}</p>
+     <p style="font-size:11px;color:var(--t2);line-height:1.5;margin:0">${b.d}</p>
+    </div>`).join('')}
+    </div>
+   `;
+  }
+  window._setBk=(k)=>{ac=k;render();};
+  render();
+ }
+},
+
+{num:'04',title:'Ripple Ecosystem Structure',cat:'xrp',
+ desc:'The definitive map: Ripple Labs ≠ XRP ≠ XRPL. Three different things often confused as one.',
+ tags:['#ripple','#XRPL','#ODL'],interactive:false,
+ prompt:'Rebuild the Ripple Ecosystem Structure SVG diagram separating Ripple Labs the company from the XRP Ledger open-source blockchain, XRP the native token, and products: RippleNet, ODL, RLUSD, native DEX.',
+ build:(el)=>{
+  const items=[
+   {icon:'🏢',title:'Ripple Labs Inc.',c:'#534AB7',points:['Private company, founded 2012 San Francisco','Holds ~40% of all XRP in treasury','Builds products ON the XRPL — does not own it','Ripple the company could fail; XRPL would continue']},
+   {icon:'⛓',title:'XRP Ledger (XRPL)',c:'#185FA5',points:['Open-source, independent blockchain','Not owned or controlled by Ripple','Federated Byzantine Agreement consensus','Settles in 3–5 seconds · $0.0002 fee per tx']},
+   {icon:'◈',title:'XRP Token',c:'#0EA5C9',points:['Native currency of the XRPL','100B total supply, pre-mined in 2012','Used for transaction fees (burned permanently)','Bridge currency in On-Demand Liquidity (ODL)']},
+   {icon:'⚡',title:'RippleNet / ODL / RLUSD',c:'#1D9E75',points:['RippleNet: messaging software for banks (no XRP needed)','ODL: uses XRP as bridge for cross-currency settlement','RLUSD: Ripple\'s USD stablecoin on the XRPL','XRPL DEX: built-in decentralised exchange']},
+  ];
+  el.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+  ${items.map(it=>`<div style="background:var(--s2);border-radius:10px;padding:13px;border:1px solid var(--border)">
+   <div style="display:flex;align-items:center;gap:7px;margin-bottom:9px">
+    <span style="font-size:16px">${it.icon}</span>
+    <span style="font-size:13px;font-weight:500;color:${it.c}">${it.title}</span>
+   </div>
+   ${it.points.map(p=>`<div style="display:flex;gap:5px;margin-bottom:4px"><span style="color:${it.c};opacity:.6;flex-shrink:0;font-size:10px;margin-top:2px">→</span><span style="font-size:11px;color:var(--t2);line-height:1.45">${p}</span></div>`).join('')}
+  </div>`).join('')}
+  </div>
+  <div style="margin-top:10px;padding:10px 13px;border-radius:9px;background:var(--gd2);border:1px solid rgba(14,165,201,0.15)">
+   <p style="font-size:12px;color:var(--t2);line-height:1.6;margin:0"><strong style="color:var(--gold)">The key confusion:</strong> "Ripple" colloquially refers to both the company AND the token. But Ripple the company is to XRP what Satoshi's company would have been to Bitcoin — a founding entity that no longer controls the network.</p>
+  </div>`;
+ }
+},
+
+{num:'05',title:'SWIFT vs XRP ODL',cat:'xrp',
+ desc:'Toggle between the old way and the new way — see why banks currently lock up $10 trillion in dormant accounts.',
+ tags:['#ODL','#SWIFT','#payments'],interactive:true,
+ prompt:'Rebuild the SWIFT vs XRP ODL animated comparison with two tabs: SWIFT correspondent banking flow with pre-funded nostro accounts, and XRP ODL bridge settling in 3-5 seconds.',
+ build:(el)=>{
+  let mode='swift';
+  function render(){
+   el.innerHTML=`
+    <div style="display:flex;gap:8px;margin-bottom:14px">
+     <button class="sbtn${mode==='swift'?' on':''}" style="${mode==='swift'?'background:var(--rbg);border-color:rgba(226,75,74,0.3);color:var(--red)':''}" onclick="window._setMode('swift')">Without XRP (SWIFT)</button>
+     <button class="sbtn${mode==='odl'?' on':''}" style="${mode==='odl'?'background:var(--gbg);border-color:rgba(29,158,117,0.3);color:var(--green)':''}" onclick="window._setMode('odl')">With XRP (ODL)</button>
+    </div>
+    ${mode==='swift'?`
+     <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px">
+      ${[['🏦 Bank A (US)','Has $1,000 USD to send','#185FA5'],['🏦 Correspondent bank','Pre-funded dormant account','#888780'],['🔄 SWIFT message','1–5 day transfer','#888780'],['🏦 Bank B (Mexico)','Receives ~$930 after fees','#1D9E75']].map((s,i)=>`
+      <div style="display:flex;align-items:center;gap:10px">
+       <div style="background:${s[2]}18;border:1px solid ${s[2]}33;border-radius:8px;padding:8px 12px;flex:1">
+        <div style="font-size:12px;font-weight:500;color:${s[2]}">${s[0]}</div>
+        <div style="font-size:11px;color:var(--t2)">${s[1]}</div>
+       </div>
+       ${i<3?`<div style="color:var(--red);font-size:16px">↓</div>`:''}
+      </div>`).join('')}
+     </div>
+     <div style="background:var(--rbg);border-radius:9px;padding:11px 13px;border:1px solid rgba(226,75,74,0.2)">
+      <p style="font-size:12px;color:var(--red);font-weight:500;margin:0 0 4px">The hidden cost</p>
+      <p style="font-size:11px;color:var(--t2);line-height:1.55;margin:0">Banks must pre-fund accounts in every country they transact with. Globally this locks <strong style="color:var(--text)">~$10 trillion</strong> in dormant capital sitting idle. Settlement takes 1–5 days. Fees: 3–7%. This is the problem XRP was designed to eliminate.</p>
+     </div>
+    `:`
+     <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px">
+      ${[['🏦 Bank A (US)','Buys XRP from exchange','#185FA5'],['⚡ XRP in flight','3–5 second bridge · &lt;$0.01','#0EA5C9'],['🏦 Bank B (Mexico)','Sells XRP → receives MXN','#1D9E75']].map((s,i)=>`
+      <div style="display:flex;align-items:center;gap:10px">
+       <div style="background:${s[2]}18;border:1px solid ${s[2]}33;border-radius:8px;padding:8px 12px;flex:1${s[2]==='#0EA5C9'?';border-style:dashed':''}">
+        <div style="font-size:12px;font-weight:500;color:${s[2]}">${s[0]}</div>
+        <div style="font-size:11px;color:var(--t2)">${s[1]}</div>
+       </div>
+       ${i<2?`<div style="color:var(--green);font-size:16px">↓</div>`:''}
+      </div>`).join('')}
+     </div>
+     <div style="background:var(--gbg);border-radius:9px;padding:11px 13px;border:1px solid rgba(29,158,117,0.2)">
+      <p style="font-size:12px;color:var(--green);font-weight:500;margin:0 0 4px">Zero pre-funded accounts needed</p>
+      <p style="font-size:11px;color:var(--t2);line-height:1.55;margin:0">No dormant capital. No correspondent banks. XRP is bought on one side, transmitted in 3–5 seconds, sold on the other. Net cost: under $0.01. A tiny amount of XRP is permanently burned as the fee.</p>
+     </div>
+    `}
+   `;
+  }
+  window._setMode=(m)=>{mode=m;render();};
+  render();
+ }
+},
+
+{num:'06',title:'Uphold XRP Card Breakdown',cat:'xrp',
+ desc:'How the Uphold crypto debit card actually works — and the gap between today and the full XRP vision.',
+ tags:['#uphold','#debit-card','#payments'],interactive:false,
+ prompt:'Rebuild the Uphold XRP Card Breakdown with four tabs: current features, step-by-step transaction flow, foreign currency status, and the full ODL vision.',
+ build:(el)=>{
+  el.innerHTML=`
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+    ${[['4% XRP','Rewards on crypto purchases','#0EA5C9'],['$0','Foreign tx fee (Elite card)','#1D9E75'],['3–5 sec','XRP bridge speed (future)','#185FA5'],['$0.01','XRPL transaction fee','#534AB7']].map(s=>`
+    <div style="background:var(--s2);border-radius:9px;padding:12px;border:1px solid var(--border);text-align:center">
+     <div style="font-size:22px;font-weight:500;color:${s[2]};font-family:'JetBrains Mono',monospace">${s[0]}</div>
+     <div style="font-size:11px;color:var(--t2);margin-top:3px">${s[1]}</div>
+    </div>`).join('')}
+   </div>
+   <div style="background:var(--s2);border-radius:10px;padding:13px;border:1px solid var(--border);margin-bottom:10px">
+    <p style="font-size:12px;font-weight:500;color:var(--text);margin:0 0 8px">How a transaction works today</p>
+    ${['You tap the card → Uphold checks your wallet balance','Instant conversion: XRP (or any asset) → USD','USD travels standard Visa rails to merchant','Merchant receives their local currency (Visa handles FX)','You earn XRP rewards back at month end'].map((s,i)=>`
+    <div style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border)${i===4?';border-bottom:none':''}">
+     <span style="width:18px;height:18px;border-radius:50%;background:var(--gd);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0">${i+1}</span>
+     <span style="font-size:11px;color:var(--t2);line-height:1.45">${s}</span>
+    </div>`).join('')}
+   </div>
+   <div style="background:var(--pbg);border-radius:9px;padding:11px 13px;border:1px solid rgba(83,74,183,0.2)">
+    <p style="font-size:12px;color:#8F88DD;font-weight:500;margin:0 0 4px">The full vision (not yet reality)</p>
+    <p style="font-size:11px;color:var(--t2);line-height:1.55;margin:0">You tap the card → XRP bridges currencies via ODL in 3 seconds → merchant gets local currency → no Visa FX markup at all. XRP becomes the FX rail, not just the reward. This requires CLARITY Act passage and regional payment licences.</p>
+   </div>
+  `;
+ }
+},
+
+{num:'07',title:'Fourth Turning Framework',cat:'fourth-turning',
+ desc:'Strauss & Howe\'s four-cycle generational theory — and how Bitcoin was born on day one of the current Crisis.',
+ tags:['#generational','#saeculum','#history'],interactive:true,
+ prompt:'Rebuild the Fourth Turning Framework with four turnings explained, historical saecula, how Crypto/AI/Quantum fit, and interactive generational archetype selector.',
+ build:(el)=>{
+  const turns=[
+   {n:'1st · The High',y:'Institutions strong. Conformity peaks. Optimism. Society rebuilds after the crisis.',c:'#185FA5',ex:'1946–1964: Postwar boom, suburbs, baby boom, Cold War unity.'},
+   {n:'2nd · The Awakening',y:'Institutions attacked. Values questioned. Individualism surges.',c:'#1D9E75',ex:'1964–1984: Civil rights, Vietnam, Watergate, counterculture.'},
+   {n:'3rd · The Unraveling',y:'Institutions weak and distrusted. Short-termism. Good times masking rot.',c:'#BA7517',ex:'1984–2008: Culture wars, dot-com, 9/11, financial deregulation.'},
+   {n:'4th · The Crisis ←',y:'Old order collapses. Collective action forced. Institutions destroyed and rebuilt.',c:'#E24B4A',ex:'2008–~2030: Financial crash, COVID, AI, crypto, polarisation. We are here.'},
+  ];
+  el.innerHTML=`
+   <div class="cycle-row">
+    ${turns.map(t=>`<div class="cycle-cell" style="border-color:${t.c}33">
+     <div class="cy" style="color:${t.c}">${t.n}</div>
+     <div class="cv">${t.y}</div>
+    </div>`).join('')}
+   </div>
+   <div style="background:var(--rbg);border-radius:10px;padding:13px;border:1px solid rgba(226,75,74,0.2);margin-bottom:10px">
+    <p style="font-size:12px;font-weight:500;color:var(--red);margin:0 0 6px">Current Crisis: 2008–~2030 · We are here (2026)</p>
+    ${[['Crypto','Born Oct 31 2008 — the exact month the Crisis began. Not coincidence: when trust in institutions collapses, people build trustless alternatives.','#534AB7'],
+    ['AI','Breaks professional monopolies on expertise. The great institutional disruptor.','#185FA5'],
+    ['Quantum','The wildcard — threatens all current encryption. Forces a security rebuild of the entire new digital order.','#1D9E75']].map(x=>`
+    <div style="display:flex;gap:8px;margin-bottom:7px">
+     <div style="width:8px;height:8px;border-radius:50%;background:${x[2]};flex-shrink:0;margin-top:3px"></div>
+     <p style="font-size:11px;color:var(--t2);line-height:1.5;margin:0"><strong style="color:${x[2]}">${x[0]}:</strong> ${x[1]}</p>
+    </div>`).join('')}
+   </div>
+   <div class="info-card"><strong>The pattern:</strong> Each Fourth Turning destroys the old monetary order and forces a new one. After WW2: Bretton Woods + dollar. After the current crisis: crypto-based monetary architecture + AI governance + quantum-secure infrastructure.</div>
+  `;
+ }
+},
+
+{num:'08',title:'Fourth Turning Years Table',cat:'fourth-turning',
+ desc:'Every turning across every saeculum with exact years — from Late Medieval 1435 to the projected New High 2030–2050.',
+ tags:['#years','#saecula','#table'],interactive:false,
+ prompt:'Rebuild the Fourth Turning Years Table showing all saecula from Late Medieval 1435 to projected 2050 with exact years for each turning and current position highlighted.',
+ build:(el)=>{
+  const data=[
+   ['Late Medieval','1435–59','1459–69','1469–79','1479–87'],
+   ['Reformation','1487–1517','1517–42','1542–69','1569–94'],
+   ['New World','1594–1621','1621–49','1649–75','1675–1704'],
+   ['Revolutionary','1704–27','1727–46','1746–73','1773–94'],
+   ['Civil War','1794–1822','1822–44','1844–60','1860–65'],
+   ['Great Power','1865–86','1886–1908','1908–29','1929–46'],
+  ];
+  const millennial=[['Postwar boom 1946–64'],['Awakening 1964–84'],['Unraveling 1984–2008'],['Crisis 2008–~2030 ← NOW']];
+  const hColors=['#185FA5','#1D9E75','#BA7517','#E24B4A'];
+  const hLabels=['1st · High','2nd · Awakening','3rd · Unraveling','4th · Crisis'];
+  el.innerHTML=`
+   <div style="display:grid;grid-template-columns:90px 1fr 1fr 1fr 1fr;gap:5px;font-size:11px;margin-bottom:10px">
+    <div></div>
+    ${hLabels.map((h,i)=>`<div style="text-align:center;padding:5px;border-radius:6px;background:${hColors[i]}15;color:${hColors[i]};font-weight:500;font-size:10px">${h}</div>`).join('')}
+    ${data.map(row=>`
+     <div style="display:contents">
+      <div style="padding:5px;color:var(--t3);font-family:'JetBrains Mono',monospace;font-size:10px;display:flex;align-items:center">${row[0]}</div>
+      ${row.slice(1).map((cell,i)=>`<div style="padding:6px 5px;text-align:center;background:${hColors[i]}08;border-radius:6px;color:var(--t2);font-family:'JetBrains Mono',monospace;font-size:10px">${cell}</div>`).join('')}
+     </div>`).join('')}
+   </div>
+   <div style="border:1.5px solid rgba(226,75,74,0.3);border-radius:10px;padding:12px;background:var(--rbg)">
+    <p style="font-size:11px;font-weight:500;color:var(--red);margin:0 0 6px">Millennial saeculum — current cycle</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+    ${millennial.map((m,i)=>`<div style="padding:7px 9px;border-radius:7px;background:${hColors[i]}15;border:1px solid ${hColors[i]}33">
+     <span style="font-size:11px;color:${hColors[i]}">${m[0]}${i===3?'':''}</span>
+    </div>`).join('')}
+    </div>
+   </div>
+  `;
+ }
+},
+
+{num:'09',title:'Fourth Turning Wave Graph',cat:'fourth-turning',
+ desc:'The stability curve from 1946 to 2050 — hover to explore any year and see the phase description.',
+ tags:['#wave','#stability','#2026'],interactive:true,
+ prompt:'Rebuild the Fourth Turning Wave Graph showing stability curve from 1946 to 2050 with coloured phase bands, pulsing Now 2026 marker at the trough, and hover-to-explore for each year.',
+ build:(el)=>{
+  el.innerHTML=`<div class="chart-wrap" style="height:200px"><canvas id="waveC" role="img" aria-label="Stability wave from 1946 to 2050 showing peak in 1950s High, descending through Awakening and Unraveling, bottoming in 2026 Crisis, then rising toward 2030 New High">Fourth Turning stability wave</canvas></div>
+  <div class="slider-row"><label>Year</label><input type="range" id="wave-sl" min="1946" max="2050" step="1" value="2026" oninput="window._wvScrub(+this.value)"><span class="val" id="wave-yr">2026</span></div>
+  <div class="info-card" id="wave-info"></div>`;
+
+  function waveVal(y){
+   if(y<=1964)return 30+65*Math.pow((y-1946)/18,.5);
+   if(y<=1984)return 95-40*(y-1964)/20;
+   if(y<=2008)return 55-35*Math.pow((y-1984)/24,2);
+   if(y<=2030)return 20+10*.5*(1+Math.cos(Math.PI*(y-2008)/22));
+   return 20+65*Math.pow((y-2030)/20,.6);
+  }
+  const yrs=[],vals=[];
+  for(let y=1946;y<=2050;y++){yrs.push(y);vals.push(+waveVal(y).toFixed(1));}
+  const ctx=document.getElementById('waveC').getContext('2d');
+  const nowPlugin={id:'nw',afterDraw(c){
+   const{ctx:x,scales:{x:xs,y:ys},chartArea:ca}=c;
+   const nx=xs.getPixelForValue(2026);
+   x.save();x.strokeStyle='#E24B4A';x.lineWidth=1.5;x.setLineDash([4,3]);
+   x.beginPath();x.moveTo(nx,ca.top);x.lineTo(nx,ca.bottom);x.stroke();
+   x.setLineDash([]);x.fillStyle='#E24B4A';x.beginPath();x.arc(nx,ys.getPixelForValue(waveVal(2026)),6,0,Math.PI*2);x.fill();
+   x.restore();
+  }};
+  new Chart(ctx,{type:'line',plugins:[nowPlugin],data:{labels:yrs,datasets:[{data:vals,borderColor:'#185FA5',borderWidth:2,pointRadius:0,tension:0.4,fill:{target:'origin',above:'rgba(24,95,165,0.06)'}}]},
+   options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{title:i=>'Year '+i[0].label,label:i=>`Stability: ${Math.round(i.raw)}/100`}}},
+   scales:{x:{ticks:{color:'#5A5855',font:{size:10},callback:(v,i)=>yrs[i]%10===0?yrs[i]:'',maxTicksLimit:12},grid:{color:'rgba(255,255,255,0.05)'}},y:{min:0,max:105,ticks:{color:'#5A5855',font:{size:10},callback:v=>v+'%'},grid:{color:'rgba(255,255,255,0.05)'}}}}});
+
+  const phases=[{s:1946,e:1964,l:'1st turning · The High',d:'Postwar optimism. Institutions trusted. Conformity and collective purpose peak. The baby boom era.',c:'#185FA5'},
+   {s:1964,e:1984,l:'2nd turning · The Awakening',d:'Civil rights, Vietnam, Watergate. Institutions challenged. Individualism and values revolution.',c:'#1D9E75'},
+   {s:1984,e:2008,l:'3rd turning · The Unraveling',d:'Culture wars, dot-com, 9/11. Good times masking structural decay. Short-termism dominates.',c:'#BA7517'},
+   {s:2008,e:2030,l:'4th turning · The Crisis ← NOW',d:'2008 crash, COVID, AI, crypto wars, political collapse. The old order breaks. We are in the trough.',c:'#E24B4A'},
+   {s:2030,e:2050,l:'New 1st turning · The High',d:'Projected: new institutions, crypto monetary order, AI-integrated society. The rebuild begins.',c:'#185FA5'}];
+
+  window._wvScrub=(y)=>{
+   document.getElementById('wave-yr').textContent=y;
+   const ph=phases.find(p=>y>=p.s&&y<p.e)||phases[phases.length-1];
+   const v=Math.round(waveVal(y));
+   const yrsLeft=ph.e-y;
+   document.getElementById('wave-info').innerHTML='<strong style="color:'+ph.c+'">'+ph.l+'</strong> <span style="color:var(--t3)">· '+y+' · Stability '+v+'/100</span><br>'+ph.d+(yrsLeft>0&&y<2030?'<br><span style="color:var(--t3);font-size:11px">'+yrsLeft+' years to next phase</span>':'');
+  };
+  window._wvScrub(2026);
+ }
+},
+
+{num:'10',title:'XRP Supply Distribution',cat:'xrp',
+ desc:'Who holds the 100 billion XRP — from Ripple\'s escrow to retail wallets to ETF issuers.',
+ tags:['#supply','#distribution','#escrow'],interactive:true,
+ prompt:'Rebuild XRP Supply Distribution with donut chart of full 100B supply, circulating supply bar chart by holder type, and holder size tier chart.',
+ build:(el)=>{
+  el.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin-bottom:12px">
+   <div class="chart-wrap" style="height:180px;margin:0"><canvas id="xrpDonut" role="img" aria-label="Donut chart of XRP supply: Ripple escrow 38B, institutional whales 22B, retail 18B, Ripple operational 6B, exchanges 4B, founders 3B, ETFs 1B, DeFi 1.2B, lost 6.8B">XRP supply distribution</canvas></div>
+   <div id="xrp-legend" style="display:flex;flex-direction:column;gap:4px"></div>
+  </div>
+  <div class="info-card" id="xrp-detail">Hover over or click a segment to see details.</div>`;
+  const d=[
+   {l:'Ripple escrow (locked)',v:38,c:'#534AB7',d:'38B XRP locked in smart contract. Releases 1B/month, 60–80% re-locked. Not available to market until re-released.'},
+   {l:'Institutional whales (10M+)',v:22,c:'#185FA5',d:'22B XRP held by institutions, hedge funds, family offices, market makers. Record 62% of circulation. Up from 54% in 2025.'},
+   {l:'Retail holders',v:18,c:'#1D9E75',d:'~18B XRP across 18–25M individual owners. 15% YoY increase in wallet addresses holding 1K–10K XRP as retail moves to self-custody.'},
+   {l:'Ripple operational',v:6,c:'#7F77DD',d:'6.1B XRP in Ripple Labs treasury for ODL seeding, RLUSD collateral, partnership deals, and ecosystem grants.'},
+   {l:'Exchanges (custodial)',v:4,c:'#BA7517',d:'~4B XRP held by exchanges on behalf of users. At 5-year low as holders move to self-custody and ETF products.'},
+   {l:'Founders / early team',v:3,c:'#D4537E',d:'~3B XRP. Chris Larsen holds ~2.5B. Jed McCaleb sold all his allocation by 2022.'},
+   {l:'ETFs (spot products)',v:1,c:'#EF9F27',d:'~700M–1B XRP held by spot ETF issuers. 7 ETFs now live in US and Europe. $1.4B AUM in Q1 2026. Growing fast.'},
+   {l:'DeFi / AMM pools',v:1.2,c:'#D85A30',d:'1.2B XRP locked in XRPL automated market maker liquidity pools — all-time high. Base liquidity for RLUSD pairs.'},
+   {l:'Lost / burned / unknown',v:6.8,c:'#5F5E5A',d:'~6.8B in dormant wallets, lost keys, and 13M+ permanently burned in tx fees. Burn rate up 400% in 2025.'},
+  ];
+  document.getElementById('xrp-legend').innerHTML=d.map((item,i)=>`
+   <div style="display:flex;align-items:center;gap:5px;cursor:pointer;padding:2px 4px;border-radius:5px;transition:background .15s" onmouseover="window._xrpDet(${i})" style="font-size:11px">
+    <span style="width:9px;height:9px;border-radius:2px;background:${item.c};flex-shrink:0;display:inline-block"></span>
+    <span style="font-size:10px;color:var(--t2)">${item.l}</span>
+    <span style="font-size:10px;color:var(--t3);margin-left:auto;font-family:'JetBrains Mono',monospace">${item.v}B</span>
+   </div>`).join('');
+  const ctx=document.getElementById('xrpDonut').getContext('2d');
+  new Chart(ctx,{type:'doughnut',data:{labels:d.map(x=>x.l),datasets:[{data:d.map(x=>x.v),backgroundColor:d.map(x=>x.c),borderWidth:2,borderColor:'#111118',hoverBorderWidth:3}]},
+   options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false},tooltip:{callbacks:{label:i=>`${i.label}: ${i.raw}B XRP`}}},
+   onClick:(e,els)=>{if(els.length)window._xrpDet(els[0].index);}}});
+  window._xrpDet=(i)=>{document.getElementById('xrp-detail').innerHTML=`<strong style="color:${d[i].c}">${d[i].l} — ${d[i].v}B XRP</strong><br>${d[i].d}`;};
+ }
+},
+
+{num:'11',title:'Bitcoin Turning Events Graph',cat:'bitcoin',
+ desc:'The full Bitcoin price history on a log scale with all 21 turning events — filter to see only crashes, tech milestones, or regulatory moments.',
+ tags:['#price','#events','#log-scale'],interactive:true,
+ prompt:'Rebuild Bitcoin Turning Events Graph: log-scale price chart 2009-2026 with 21 numbered events filterable by Bull/Bear/Tech/Regulation, clickable chips and detail panel.',
+ build:(el)=>{
+  const evts=[
+   {n:1,y:2009.0,p:0.001,t:'tech',l:'Genesis block',d:'Jan 3 2009. Block 0 mined. "Chancellor on brink of second bailout for banks." Bitcoin goes live.'},
+   {n:2,y:2010.37,p:0.004,t:'neutral',l:'Pizza Day',d:'May 22 2010. 10,000 BTC for two pizzas. First commercial Bitcoin transaction. Those coins peaked at $1.09B.'},
+   {n:3,y:2011.45,p:31,t:'bull',l:'$31 peak',d:'June 2011. First speculative bubble. Crashed 93% in weeks. The original boom-bust cycle established.'},
+   {n:4,y:2012.9,p:12,t:'tech',l:'1st halving',d:'Nov 2012. Reward 50→25 BTC. Price ~$12. Validated the deflationary design — then surged 90x over the next year.'},
+   {n:5,y:2013.95,p:1100,t:'bull',l:'$1,100 ATH',d:'Dec 2013. 90x from halving. Silk Road shut. China issued first crypto warning. The first real ATH.'},
+   {n:6,y:2014.13,p:480,t:'bear',l:'Mt. Gox',d:'Feb 2014. 850K BTC gone. 70% of global trade halted. Biggest custodial disaster in crypto history.'},
+   {n:7,y:2015.55,p:280,t:'tech',l:'Ethereum launch',d:'Jul 2015. Smart contracts live. Unlocked DeFi, NFTs, DAOs. Bitcoin calculator → Ethereum smartphone.'},
+   {n:8,y:2016.52,p:650,t:'tech',l:'2nd halving',d:'Jul 2016. Reward 25→12.5 BTC. Led to 2017 $20K bull run — ICO mania amplified the effect.'},
+   {n:9,y:2017.95,p:20000,t:'bull',l:'$20K ATH',d:'Dec 2017. CME futures. ICO boom peak. Grandmas asking about Bitcoin. The first great retail mania.'},
+   {n:10,y:2018.92,p:3200,t:'bear',l:'Crypto winter',d:'Dec 2018. 84% crash from ATH. ICO tokens to zero. The great crypto winter. Builders kept building.'},
+   {n:11,y:2020.2,p:4000,t:'bear',l:'COVID crash',d:'Mar 2020. 50% crash in 24h. "Black Thursday." Recovery was swift as central banks printed trillions.'},
+   {n:12,y:2020.9,p:9000,t:'tech',l:'3rd halving',d:'May 2020. Reward 12.5→6.25 BTC. COVID money printing + institutional entry = biggest dollar bull run.'},
+   {n:13,y:2021.85,p:69000,t:'bull',l:'$69K ATH',d:'Nov 2021. $3T market cap. El Salvador legal tender. NFT boom. Biggest bull run ever by dollar value.'},
+   {n:14,y:2022.37,p:29000,t:'bear',l:'Terra/Luna',d:'May 2022. $40B gone in 72h. UST depeg → death spiral. Contagion: 3AC, Celsius, Voyager all followed.'},
+   {n:15,y:2022.87,p:16000,t:'bear',l:'FTX collapses',d:'Nov 2022. $32B FTX gone in 7 days. $8B customer funds stolen. SBF convicted. Bitcoin → $16K.'},
+   {n:16,y:2024.04,p:48000,t:'reg',l:'Bitcoin ETF',d:'Jan 2024. SEC approves 11 spot Bitcoin ETFs. $10B+ in weeks. Most significant regulatory green light ever.'},
+   {n:17,y:2024.3,p:65000,t:'tech',l:'4th halving',d:'Apr 2024. Reward 6.25→3.125 BTC. First halving post-ETF with institutional demand as a structural floor.'},
+   {n:18,y:2025.04,p:109000,t:'bull',l:'$109K ATH',d:'Jan 2025. Trump wins. Strategic Bitcoin Reserve signed. Institutional + ETF + post-halving = new ATH.'},
+   {n:19,y:2025.27,p:78000,t:'bear',l:'Tariff crash',d:'Apr 2025. Liberation Day tariffs. Crypto fell 25% as risk assets sold off. Macro still dominates short term.'},
+  ];
+  const tc={tech:'#534AB7',bull:'#1D9E75',bear:'#E24B4A',reg:'#BA7517',neutral:'#888780'};
+  const tbg={tech:'rgba(83,74,183,.15)',bull:'rgba(29,158,117,.15)',bear:'rgba(226,75,74,.15)',reg:'rgba(186,117,23,.15)',neutral:'rgba(136,135,128,.15)'};
+  let filt='all';let selE=null;
+  const prices=[[2009,0.001],[2010,0.003],[2010.37,0.004],[2011,1],[2011.45,31],[2011.7,10],[2012,5],[2012.9,12],[2013.28,266],[2013.95,1100],[2014.1,800],[2014.13,480],[2015,240],[2015.55,280],[2016,420],[2016.52,650],[2017,1000],[2017.95,20000],[2018.1,11000],[2018.92,3200],[2019.5,13000],[2019.95,7200],[2020.2,4000],[2020.96,29000],[2021.28,64000],[2021.5,35000],[2021.85,69000],[2022.37,29000],[2022.87,16000],[2023.45,30000],[2024.04,48000],[2024.3,65000],[2024.96,95000],[2025.04,109000],[2025.27,78000],[2026.3,83000]];
+  function render(){
+   el.innerHTML=`
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px">
+     ${['all','bull','bear','tech','reg'].map(f=>`<button class="toggle-chip${filt===f?f==='bear'?' on':f==='bull'?' on2':' on':''}" style="${filt===f&&f!=='all'&&f!=='bull'&&f!=='bear'?'border-color:'+tc[f]+'44;color:'+tc[f]+';background:'+tbg[f]:filt===f&&f==='all'?'border-color:rgba(14,165,201,.3);color:var(--gold);background:var(--gd)':''}" onclick="window._setFilt('${f}')">${f==='all'?'All':f.charAt(0).toUpperCase()+f.slice(1)}</button>`).join('')}
+    </div>
+    <div class="chart-wrap" style="height:160px;background:transparent;border-color:var(--border2)"><canvas id="btcMiniC" role="img" aria-label="Bitcoin price log scale 2009 to 2026 with turning event markers">Bitcoin turning events chart</canvas></div>
+    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;margin-bottom:8px" id="evt-chips"></div>
+    <div class="info-card" id="evt-detail">Click any event number or chip above for details.</div>
+   `;
+   const ctx=document.getElementById('btcMiniC').getContext('2d');
+   const evPl={id:'ev',afterDraw(c){
+    const{ctx:x,scales:{xs,ys}=c.scales}=c;const xsc=c.scales.x;const ysc=c.scales.y;
+    evts.forEach(ev=>{
+     if(filt!=='all'&&ev.t!==filt)return;
+     const px=xsc.getPixelForValue(ev.y),py=ysc.getPixelForValue(ev.p);
+     const isSel=selE&&selE.n===ev.n;
+     x.save();x.strokeStyle=tc[ev.t];x.lineWidth=isSel?1.5:.7;x.setLineDash([3,3]);x.globalAlpha=isSel?.9:.5;
+     x.beginPath();x.moveTo(px,c.chartArea.top);x.lineTo(px,py-9);x.stroke();x.setLineDash([]);x.globalAlpha=1;
+     x.fillStyle=isSel?tc[ev.t]:tc[ev.t]+'CC';x.strokeStyle='#111118';x.lineWidth=isSel?2:1.5;
+     x.beginPath();x.arc(px,py,isSel?8:6,0,Math.PI*2);x.fill();x.stroke();
+     x.fillStyle='#fff';x.font=`${isSel?'600':'500'} 8px sans-serif`;x.textAlign='center';x.textBaseline='middle';
+     x.fillText(ev.n,px,py);x.restore();
+    });
+   }};
+   const ch=new Chart(ctx,{type:'line',plugins:[evPl],data:{datasets:[{data:prices.map(p=>({x:p[0],y:p[1]})),borderColor:'#185FA5',borderWidth:1.5,pointRadius:0,tension:.3,fill:false}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'nearest',axis:'x',intersect:false,callbacks:{title:i=>'~'+Math.round(i[0].parsed.x*10)/10,label:i=>{const v=i.parsed.y;return'BTC: $'+(v>=1000?Math.round(v).toLocaleString():v>=1?v.toFixed(2):v.toFixed(4))}}}},
+    scales:{x:{type:'linear',min:2009,max:2027,ticks:{color:'#888780',font:{size:9},callback:v=>Number.isInteger(v)?v:'',stepSize:1,maxTicksLimit:10},grid:{color:'rgba(128,128,128,0.15)'}},y:{type:'logarithmic',ticks:{color:'#888780',font:{size:9},callback:v=>{const m={0.001:'$0.001',1:'$1',100:'$100',10000:'$10K',100000:'$100K'};return m[v]||''}},grid:{color:'rgba(128,128,128,0.15)'}}},
+    onClick:(e,els)=>{if(!els.length)return;const yr=prices[els[0].index]&&prices[els[0].index][0];if(!yr)return;const nearby=evts.filter(ev=>filt==='all'||ev.t===filt).reduce((pr,cur)=>Math.abs(cur.y-yr)<Math.abs(pr.y-yr)?cur:pr,evts[0]);if(Math.abs(nearby.y-yr)<.5)pickEv(nearby,ch);}
+   }});
+   renderChips(ch);
+  }
+  function renderChips(ch){
+   const fl=filt==='all'?evts:evts.filter(e=>e.t===filt);
+   document.getElementById('evt-chips').innerHTML=fl.map(e=>`<button class="toggle-chip${selE&&selE.n===e.n?' on':''}" style="${selE&&selE.n===e.n?'border-color:'+tc[e.t]+'44;color:'+tc[e.t]+';background:'+tbg[e.t]:''}" onclick="window._pickEv(${e.n})">${e.n}. ${e.l.length>14?e.l.slice(0,14)+'…':e.l}</button>`).join('');
+  }
+  function pickEv(ev,ch){selE=ev;renderChips(ch);document.getElementById('evt-detail').innerHTML=`<strong style="color:${tc[ev.t]}">${ev.l}</strong> <span style="color:var(--t3);font-size:11px">~${Math.round(ev.y)} · $${ev.p>=1000?ev.p.toLocaleString():ev.p}</span><br><span style="font-size:12px;color:var(--t2)">${ev.d}</span>`;if(ch)ch.update('none');}
+  window._pickEv=(n)=>{const ev=evts.find(e=>e.n===n);if(ev&&window._btcCh)pickEv(ev,window._btcCh);};
+  window._setFilt=(f)=>{filt=f;selE=null;render();};
+  render();
+  setTimeout(()=>{window._btcCh=Chart.getChart(document.getElementById('btcMiniC'));},100);
+ }
+},
+
+{num:'12',title:'Am I Late to XRP?',cat:'xrp',
+ desc:'The honest answer — covering anchoring bias, where you sit on the S-curve, and the real risks alongside the opportunity.',
+ tags:['#honest','#adoption','#timing'],interactive:true,
+ prompt:'Rebuild the Am I Late to XRP Honest Breakdown with four tabs: why you feel late (biases), S-curve position, honest reality check with green ticks and red warnings, and the verdict.',
+ build:(el)=>{
+  let tab=0;
+  const tabs=[
+   {l:'The feeling',content:`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+     <div style="background:var(--rbg);border-radius:9px;padding:12px;border:1px solid rgba(226,75,74,0.2)">
+      <p style="font-size:11px;font-weight:500;color:var(--red);margin:0 0-7px">Why you FEEL late</p>
+      ${['XRP hit $3.84 in 2018 — your brain anchors to that ATH','XRP has existed since 2012 — 14 years feels like ancient history','You see whales with millions and assume all the money was made'].map(t=>`<div style="display:flex;gap:5px;padding:5px 0;border-bottom:1px solid rgba(226,75,74,0.15)"><span style="color:var(--red);flex-shrink:0;font-size:12px">→</span><span style="font-size:11px;color:var(--t2)">${t}</span></div>`).join('')}
+     </div>
+     <div style="background:var(--gbg);border-radius:9px;padding:12px;border:1px solid rgba(29,158,117,0.2)">
+      <p style="font-size:11px;font-weight:500;color:var(--green);margin:0 0 7px">What it actually is</p>
+      ${['<b>Anchoring bias:</b> 2018 XRP had zero ETFs, zero legal clarity, illegal in US','<b>Recency bias:</b> $0.20→$3.40 feels "missed" — but that was speculation, not utility','<b>Age ≠ adoption:</b> Amazon was founded 1994. Most wealth created 2010–2022'].map(t=>`<div style="display:flex;gap:5px;padding:5px 0;border-bottom:1px solid rgba(29,158,117,0.15)"><span style="color:var(--green);flex-shrink:0;font-size:12px">→</span><span style="font-size:11px;color:var(--t2)">${t}</span></div>`).join('')}
+     </div>
+    </div>`},
+   {l:'S-curve',content:`
+    <div style="display:flex;flex-direction:column;gap:7px">
+     ${[['Speculation phase','2012–2022 · Done','Early believers, no real utility. This is the era most people think they missed.','#888780',false],
+     ['Infrastructure phase','2022–2026 · Ending','ETFs launched, regulatory clarity achieved, GENIUS Act passed, 300 banks on RippleNet. Rails laid.','#BA7517',false],
+     ['Institutional utility','2026–2032 · NOW','Banks converting pilots to production. CLARITY Act pending. ODL corridor count doubling. Engine warming.','#185FA5',true],
+     ['Mass settlement','2032+ · Ahead','SWIFT-scale ODL, nation-state reserves, quantum-resistant XRPL. The original thesis fully realised.','#534AB7',false]].map(s=>`
+     <div style="background:var(--s2);border-radius:9px;padding:11px 13px;border:${s[4]?`1.5px solid ${s[3]}`:' 1px solid var(--border)'}">
+      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:3px">
+       <span style="font-size:12px;font-weight:500;color:${s[3]}">${s[0]}</span>
+       <span style="font-size:10px;color:var(--t3);font-family:'JetBrains Mono',monospace">${s[1]}</span>
+       ${s[4]?`<span style="font-size:10px;padding:2px 7px;border-radius:999px;background:${s[3]}18;color:${s[3]};font-weight:500;margin-left:auto;animation:p 2s ease-in-out infinite">← YOU ARE HERE</span>`:''}
+      </div>
+      <p style="font-size:11px;color:var(--t2);margin:0;line-height:1.5">${s[2]}</p>
+     </div>`).join('')}
+    </div>`},
+   {l:'Reality check',content:`
+    <div style="display:flex;flex-direction:column;gap:0">
+     ${[[true,'ODL processed $15B+ in 2024 — growing 32% YoY','That sounds big. SWIFT processes $150 trillion/year. XRP has captured 0.01% of its addressable market. That\'s not "done" — that\'s "just started."'],
+     [false,'300 banks on RippleNet — only ~40% use XRP','Most use messaging only. XRP transaction volume is actually FALLING even as RippleNet grows. Pipes bigger than traffic — risk or opportunity.'],
+     [true,'XRP ETFs hit $1.4B in Q1 2026 — 6 months old','Bitcoin ETFs pulled $10B in first weeks. XRP ETFs are 6 months old. The institutional allocation cycle hasn\'t begun in earnest.'],
+     [false,'XRP was $3.84 in 2018 — you\'re buying higher at ~$2','Honest. But 2018 had no legal clarity, no ETFs, no GENIUS Act, no institutions. Different asset, same ticker.'],
+     [true,'CLARITY Act still in Senate — biggest catalyst pending','If passed: US banks can legally hold and use XRP. Converts 180+ messaging-only banks to ODL users. Not happened yet. Accumulating before it = early, not late.']].map(s=>`
+     <div style="display:flex;gap:8px;padding:9px 0;border-bottom:1px solid var(--border)">
+      <div style="width:20px;height:20px;border-radius:50%;background:${s[0]?'var(--gbg)':'var(--rbg)'};color:${s[0]?'var(--green)':'var(--red)'};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px">${s[0]?'✓':'!'}</div>
+      <div><p style="font-size:12px;font-weight:500;color:var(--text);margin:0 0 3px">${s[1]}</p><p style="font-size:11px;color:var(--t2);line-height:1.5;margin:0">${s[2]}</p></div>
+     </div>`).join('')}
+    </div>`},
+   {l:'Verdict',content:`
+    <div style="background:var(--gbg);border-radius:10px;padding:14px;border:1px solid rgba(29,158,117,0.2);margin-bottom:10px">
+     <p style="font-size:13px;font-weight:500;color:var(--green);margin:0 0 6px">Late to speculation · Early to utility</p>
+     <p style="font-size:12px;color:var(--t2);line-height:1.6;margin:0">The $0.006→$3.84 era is over. You are genuinely late to that. But ODL is at 0.01% of SWIFT volume. ETFs are 6 months old. CLARITY Act hasn\'t passed. The utility cycle — the one that justifies XRP's design — is in its first innings.</p>
+    </div>
+    <div style="background:var(--s2);border-radius:10px;padding:14px;border:1px solid var(--border)">
+     <p style="font-size:12px;font-weight:500;color:var(--gold);margin:0 0-6px">The Amazon 2003 analogy</p>
+     <p style="font-size:12px;color:var(--t2);line-height:1.6;margin:6px 0 0">Imagine it's 2003. The internet has existed since the 1990s. The dot-com crash already happened. You feel "late." But Amazon is at $20/share. Google hasn\'t IPO'd yet. Were you late? Only if you thought the internet was just for speculation — not for actual commerce.</p>
+    </div>`},
+  ];
+  function render(){
+   el.innerHTML=`
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px">
+     ${tabs.map((t,i)=>`<button class="sbtn${tab===i?' on':''}" style="${tab===i?'background:var(--gd);border-color:rgba(14,165,201,0.3);color:var(--gold)':''}" onclick="window._setLateTab(${i})">${t.l}</button>`).join('')}
+    </div>
+    ${tabs[tab].content}
+   `;
+  }
+  window._setLateTab=(i)=>{tab=i;render();};
+  render();
+ }
+},
+
+{num:'13',title:'XRP S-Curve Interactive',cat:'xrp',
+ desc:'Drag the year slider from 2009 to 2040, switch scenarios, and watch adoption %, ODL volume estimate, and implied price update live.',
+ tags:['#interactive','#slider','#scenarios'],interactive:true,
+ prompt:'Rebuild the XRP S-Curve Interactive with year slider 2009-2040, three scenarios (Bear/Base/Bull), milestone chips, and live-updating stats for adoption %, ODL volume, and implied price.',
+ build:(el)=>{
+  const SC=[{id:0,l:'Bear · Stalls',c:'#E24B4A',L:55,k:.35,x0:2034,pm:(a)=>a<10?'$1–3':a<30?'$2–6':'$3–10'},
+   {id:1,l:'Base · Steady',c:'#185FA5',L:88,k:.45,x0:2032,pm:(a)=>a<5?'$1–3':a<15?'$3–8':a<35?'$8–20':a<60?'$15–40':'$30–80'},
+   {id:2,l:'Bull · CLARITY',c:'#1D9E75',L:97,k:.65,x0:2030,pm:(a)=>a<5?'$2–6':a<15?'$5–15':a<35?'$15–50':a<60?'$40–120':'$80–250'}];
+  const MS=[{y:2021,l:'ODL live Japan',c:'#1D9E75'},{y:2024,l:'XRP ETFs',c:'#185FA5'},{y:2025,l:'SEC case ends',c:'#185FA5'},{y:2025.9,l:'GENIUS Act',c:'#534AB7'},{y:2026.3,l:'← NOW',c:'#E24B4A',now:true},{y:2027,l:'CLARITY Act?',c:'#BA7517',dash:true},{y:2028,l:'5th halving',c:'#534AB7',dash:true},{y:2030,l:'Escrow ends',c:'#BA7517',dash:true}];
+  let sc=1,yr=2026;
+  function sig(x,s){return Math.round(s.L/(1+Math.exp(-s.k*(x-s.x0)))*10)/10;}
+  function odlStr(a){return a<2?'<$1B':a<8?'$5–10B':a<20?'$15–40B':a<40?'$50–150B':a<65?'$200B–1T':'$1T+';}
+  function phaseStr(y){if(y<2022)return'Speculation phase';if(y<2026)return'Infrastructure phase';if(y<2030)return'Institutional utility';if(y<2035)return'Scale adoption';return'Mass settlement';}
+  el.innerHTML=`
+   <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px">
+    ${SC.map((s,i)=>`<button class="sbtn${sc===i?' on':''}" style="${sc===i?'background:'+s.c+'15;border-color:'+s.c+'44;color:'+s.c:''}" onclick="window._setSc(${i})">${s.l}</button>`).join('')}
+   </div>
+   <div class="stat-row">
+    <div class="sc"><span class="v" id="sc-yr" style="color:var(--gold)">2026</span><div class="l">Year</div></div>
+    <div class="sc"><span class="v" id="sc-adopt" style="color:#185FA5">~12%</span><div class="l">Adoption</div></div>
+    <div class="sc"><span class="v" id="sc-odl" style="color:#1D9E75">$15B</span><div class="l">ODL volume/yr</div></div>
+    <div class="sc"><span class="v" id="sc-price" style="color:#BA7517">$2–5</span><div class="l">Implied price</div></div>
+   </div>
+   <div class="chart-wrap" style="height:150px;background:transparent;border-color:var(--border2)"><canvas id="scC" role="img" aria-label="XRP adoption S-curve from 2009 to 2040 with three scenario lines">XRP S-curve adoption</canvas></div>
+   <div class="slider-row" style="margin:8px 0"><label>2009</label><input type="range" id="sc-sl" min="2009" max="2040" step="1" value="2026" oninput="window._scScrub(+this.value)"><label>2040</label></div>
+   <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px">${MS.map((m,i)=>`<button class="toggle-chip" style="${m.now?'border-color:rgba(226,75,74,.4);color:var(--red);background:var(--rbg)':''}" onclick="window._scMs(${i})">${m.dash?'~':''}${m.y===2026.3?'Now':Math.round(m.y)} ${m.l}</button>`).join('')}</div>
+   <div class="info-card" id="sc-info"></div>
+  `;
+  const yrArr=[];for(let y=2009;y<=2040;y+=.25)yrArr.push(Math.round(y*10)/10);
+  const ctx=document.getElementById('scC').getContext('2d');
+  const nowPl={id:'nl',afterDraw(c){
+   const{ctx:x,scales:{xs,ys}=c.scales,chartArea:ca}=c;const xsc=c.scales.x;const ysc=c.scales.y;
+   const nx=xsc.getPixelForValue(yr);const ny=ysc.getPixelForValue(sig(yr,SC[sc]));
+   x.save();x.strokeStyle='#E24B4A';x.lineWidth=1.5;x.setLineDash([3,3]);
+   x.beginPath();x.moveTo(nx,ca.top);x.lineTo(nx,ca.bottom);x.stroke();x.setLineDash([]);
+   x.fillStyle='#E24B4A';x.beginPath();x.arc(nx,ny,6,0,Math.PI*2);x.fill();
+   x.fillStyle='#fff';x.font='600 8px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(yr,nx,ny);x.restore();
+  }};
+  const ch=new Chart(ctx,{type:'line',plugins:[nowPl],
+   data:{datasets:SC.map(s=>({label:s.l,data:yrArr.map(y=>({x:y,y:sig(y,s)})),borderColor:s.c,borderWidth:s.id===sc?2.5:1,borderDash:s.id===1?[]:[5,4],pointRadius:0,tension:.4,fill:false}))},
+   options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'nearest',axis:'x',intersect:false,callbacks:{title:i=>'~'+Math.round(+i[0].label),label:i=>`${i.dataset.label}: ${i.parsed.y}%`}}},
+   scales:{x:{type:'linear',min:2009,max:2040,ticks:{color:'#888780',font:{size:9},callback:v=>Number.isInteger(v)?v:'',stepSize:1,maxTicksLimit:12},grid:{color:'rgba(128,128,128,0.15)'}},y:{min:0,max:105,ticks:{color:'#888780',font:{size:9},callback:v=>v+'%'},grid:{color:'rgba(128,128,128,0.15)'}}}}});
+  function updateStats(y){
+   const a=sig(y,SC[sc]);
+   document.getElementById('sc-yr').textContent=y;
+   document.getElementById('sc-adopt').textContent=a+'%';
+   document.getElementById('sc-odl').textContent=odlStr(a);
+   document.getElementById('sc-price').textContent=SC[sc].pm(a);
+   document.getElementById('sc-info').innerHTML=`<strong style="color:${SC[sc].c}">${phaseStr(y)} · ${y}</strong><br>${a}% adoption · ${SC[sc].l} scenario`;
+  }
+  window._scScrub=(y)=>{yr=y;updateStats(y);ch.update('none');};
+  window._setSc=(i)=>{sc=i;SC.forEach((s,j)=>{ch.data.datasets[j].borderWidth=j===i?2.5:1;});updateStats(yr);ch.update('none');};
+  window._scMs=(i)=>{const m=MS[i];const ny=m.y===2026.3?2026:Math.round(m.y);yr=Math.max(2009,Math.min(2040,ny));document.getElementById('sc-sl').value=yr;updateStats(yr);ch.update('none');};
+  updateStats(2026);
+ }
+},
+
+{num:'14',title:'Does Adoption Lead to Higher Prices?',cat:'xrp',
+ desc:'The most misunderstood question in XRP investing — answered with the flow vs. stock distinction that most people miss.',
+ tags:['#mechanics','#flow','#stock'],interactive:true,
+ prompt:'Rebuild Does Adoption Lead to Higher Prices with flow vs stock problem, 6 price-moving mechanisms ranked expandable, 2026 vs 2030 demand chart, and honest verdict.',
+ build:(el)=>{
+  let open=null;
+  const mechs=[
+   {r:1,c:'#185FA5',t:'ETF inflows — strongest now',s:'Stock demand. ETF issuers buy and hold permanently.',i:'high',d:'$1.4B in Q1 2026. ETF issuers buy XRP on the open market and hold it. Pure stock demand — every dollar removes XRP from circulating supply. Growing toward Bitcoin ETF levels.'},
+   {r:2,c:'#1D9E75',t:'Self-custody growth',s:'15% YoY wallet growth at 1K–10K XRP.',i:'growing',d:'Exchange reserves at 5-year low. XRP leaving exchanges into cold wallets = less liquid supply at current prices. Quiet but powerful supply pressure.'},
+   {r:3,c:'#534AB7',t:'Market maker float',s:'Scales with ODL volume — future driver.',i:'future',d:'Market makers must pre-position XRP on both ends of every ODL corridor. As ODL scales from $15B to trillions, the total XRP "float" locked grows proportionally. Real structural demand — but needs 100-1000x current ODL.'},
+   {r:4,c:'#BA7517',t:'Fee burning',s:'Up 400% in 2025 — tiny but growing.',i:'long game',d:'Every XRPL transaction permanently destroys ~0.00001 XRP. 13M+ burned since 2012. Up 400% in 2025. Still 0.022% of circulation. At SWIFT-scale volumes, becomes meaningful.'},
+   {r:5,c:'#D4537E',t:'AMM / DeFi locking',s:'1.2B XRP locked — all-time high.',i:'small',d:'XRP locked in XRPL automated market maker pools removed from liquid supply. 2% of circulation locked at ATH. Growing as XRPL DeFi scales with RLUSD pairs.'},
+   {r:6,c:'#888780',t:'ODL transaction volume — ⚠ misunderstood',s:'Flow demand. Buy + sell in 4 seconds = near zero price impact.',i:'flow ≠ hold',d:'Banks buy XRP → transmit → counterparty immediately sells. Net holding time: 3–5 seconds. Net price impact: near zero per transaction. This is why XRP transaction volume falls even as RippleNet grows. Volume proves utility but does NOT create sustained buy pressure.'},
+  ];
+  function render(){
+   el.innerHTML=`
+    <div style="background:var(--rbg);border-radius:9px;padding:11px 13px;border:1px solid rgba(226,75,74,0.2);margin-bottom:12px">
+     <p style="font-size:12px;font-weight:500;color:var(--red);margin:0 0 5px">The core problem: flow vs. stock demand</p>
+     <p style="font-size:11px;color:var(--t2);line-height:1.55;margin:0">ODL buys + sells in 4 seconds. The buy and sell cancel each other out. <strong style="color:var(--text)">Net holding: zero.</strong> For price to rise, someone must BUY and KEEP. That's stock demand. ODL is flow demand — it proves utility but doesn\'t move price directly.</p>
+    </div>
+    <div class="mi-label">6 actual price-moving mechanisms — click to expand</div>
+    <div>${mechs.map((m,i)=>`
+     <div class="mech-item" onclick="window._togAdopt(${i})">
+      <div class="mrank" style="background:${m.c}18;color:${m.c}">${m.r}</div>
+      <div class="mech-body">
+       <div class="mech-title">${m.t}</div>
+       <div class="mech-sub">${m.s} <span style="font-size:10px;padding:1px 6px;border-radius:999px;background:${m.r===6?'var(--rbg)':'var(--gbg)'};color:${m.r===6?'var(--red)':'var(--green)'}">${m.i}</span></div>
+       <div class="mech-det" style="display:${open===i?'block':'none'}">${m.d}</div>
+      </div>
+      <span style="color:var(--t3);transition:transform .2s;transform:rotate(${open===i?90:0}deg)">›</span>
+     </div>`).join('')}</div>
+   `;
+  }
+  window._togAdopt=(i)=>{open=open===i?null:i;render();};
+  render();
+ }
+},
+
+{num:'15',title:'XRP Stack Calculator',cat:'xrp',
+ desc:'How much is your stack worth at every scenario? Enter any amount and pick a goal — see which price target gets you there.',
+ tags:['#calculator','#goals','#scenarios'],interactive:true,
+ prompt:'Rebuild the XRP Stack Calculator with input for any XRP amount, goal selector (down payment/house/freedom), and four scenario cards (Bear $6, Base $20, Bull $50, Max $500) updating live.',
+ build:(el)=>{
+  const SC=[{l:'Bear case',p:6,c:'#E24B4A',bg:'rgba(226,75,74,0.12)',d:'RLUSD displaces XRP, CLARITY stalls.'},
+   {l:'Base case',p:20,c:'#185FA5',bg:'rgba(24,95,165,0.12)',d:'Steady build. CLARITY passes. ETFs grow.'},
+   {l:'Bull case',p:50,c:'#1D9E75',bg:'rgba(29,158,117,0.12)',d:'CLARITY + banks production + ODL scale.'},
+   {l:'Max case',p:500,c:'#534AB7',bg:'rgba(83,74,183,0.12)',d:'SWIFT-scale settlement. Very speculative.'}];
+  const GL=[{l:'Down payment ($50K)',v:50000},{l:'New car ($30K)',v:30000},{l:'House ($300K)',v:300000},{l:'Freedom ($1M)',v:1000000},{l:'Custom',v:0}];
+  let stack=10000,goal=0;
+  function fmt(n){if(n>=1e6)return'$'+(n/1e6).toFixed(2)+'M';if(n>=1000)return'$'+Math.round(n).toLocaleString();return'$'+Math.round(n);}
+  function perc(n){if(n>=1e6)return'Top 0.01%';if(n>=100000)return'Top 0.5%';if(n>=46400)return'Top 1%';if(n>=10000)return'Top 3–5%';if(n>=7700)return'Top 5%';return'Top 10–20%';}
+
+  function renderResults(){
+   const gt=goal===4?50000:GL[goal].v;
+   document.getElementById('stk-perc').textContent=perc(stack);
+   document.getElementById('stk-results').innerHTML=`
+    <div style="display:flex;flex-direction:column;gap:7px">
+    ${SC.map(s=>{
+     const v=stack*s.p;const hit=v>=gt&&gt>0;
+     return`<div style="background:${s.bg};border-radius:10px;padding:12px 14px;border:${hit?'1.5px solid '+s.c:'1px solid rgba(255,255,255,0.06)'}">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:4px">
+       <span style="font-size:12px;font-weight:500;color:${s.c}">${s.l}</span>
+       <div style="display:flex;align-items:center;gap:6px">
+        ${hit?`<span style="font-size:10px;padding:2px 8px;border-radius:999px;background:${s.c}25;color:${s.c};font-weight:500">✓ Reaches goal</span>`:''}
+        <span style="font-size:20px;font-weight:500;color:${s.c};font-family:'JetBrains Mono',monospace">${fmt(v)}</span>
+       </div>
+      </div>
+      <div style="height:3px;border-radius:2px;background:rgba(255,255,255,0.08);overflow:hidden"><div style="height:100%;width:${Math.min(100,Math.round(v/(stack*500)*100))}%;background:${s.c};border-radius:2px"></div></div>
+      <div style="font-size:10px;color:var(--t3);margin-top:4px">at $${s.p}/XRP · ${s.d}</div>
+     </div>`;
+    }).join('')}
+    </div>
+    <div style="margin-top:10px;padding:10px 13px;border-radius:9px;background:var(--s2);font-size:12px;color:var(--t2);line-height:1.6;border:1px solid var(--border)">
+     <strong style="color:var(--text)">Today at ~$2:</strong> ${fmt(stack*2)} · <strong style="color:var(--text)">Base case:</strong> ${fmt(stack*20)} · To reach top 1% you need ${Math.max(0,46400-stack).toLocaleString()} more XRP
+    </div>
+   `;
+  }
+
+  function renderGoalBtns(){
+   document.getElementById('stk-goals').innerHTML=GL.map((g,i)=>`<button class="sbtn${goal===i?' on':''}" style="${goal===i?'background:var(--gd);border-color:rgba(14,165,201,0.3);color:var(--gold)':''}" onclick="window._setGoal(${i})">${g.l}</button>`).join('');
+  }
+
+  // Build static shell once
+  el.innerHTML=`
+   <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+    <label style="font-size:12px;color:var(--t2)">XRP stack</label>
+    <input type="number" id="stk" value="${stack}" min="1" max="10000000" style="width:130px;padding:7px 10px;background:var(--s2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:500;font-family:'JetBrains Mono',monospace;outline:none">
+    <span id="stk-perc" style="font-size:11px;color:var(--gold);font-family:'JetBrains Mono',monospace;background:var(--gd);padding:3px 8px;border-radius:999px">${perc(stack)}</span>
+   </div>
+   <div id="stk-goals" style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px"></div>
+   <div id="stk-results"></div>
+  `;
+
+  // Attach input listener once — no re-render of the input itself
+  document.getElementById('stk').addEventListener('input', function(){
+   const v=parseInt(this.value)||1;
+   stack=Math.max(1,v);
+   renderResults();
+  });
+
+  window._setGoal=(i)=>{goal=i;renderGoalBtns();renderResults();};
+  renderGoalBtns();
+  renderResults();
+ }
+}
+];
+
+
+
+let activeFilter='all';
+let activeModal=null;
+const activeCharts={};
+
+function buildGrid(){
+  const grid=document.getElementById('grid');
+  grid.innerHTML='';
+  CARDS.forEach((card,i)=>{
+    const cat=CAT[card.cat];
+    const el=document.createElement('div');
+    el.className='card';
+    el.dataset.cat=card.cat;
+    el.dataset.title=card.title.toLowerCase();
+    el.dataset.tags=card.tags.join(' ').toLowerCase();
+    el.dataset.desc=card.desc.toLowerCase();
+    el.style.animationDelay=`${i*35}ms`;
+    el.innerHTML=`
+      <div class="ch">
+        <span class="cnum">№ ${card.num}</span>
+        <div class="cbdgs">
+          <span class="cbdg" style="background:${cat.bg};color:${cat.c}">${cat.l}</span>
+          ${card.interactive?`<span class="cbdg" style="background:rgba(14,165,201,0.12);color:#0EA5C9">Interactive</span>`:''}
+        </div>
+      </div>
+      <div class="ct">${card.title}</div>
+      <div class="cd">${card.desc}</div>
+      <div class="preview-area" id="prev-${i}"></div>
+      <div class="cf">
+        <div class="ctags">${card.tags.map(t=>`<span class="ctag">${t}</span>`).join('')}</div>
+        <button class="obtn" onclick="event.stopPropagation();openModal(${i})">Explore ↗</button>
+      </div>
+    `;
+    el.addEventListener('mousemove',e=>{
+      const r=el.getBoundingClientRect();
+      el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+    });
+    el.addEventListener('click',()=>openModal(i));
+    grid.appendChild(el);
+    buildMiniPreview(i,card);
+  });
+}
+
+function buildMiniPreview(i,card){
+  const el=document.getElementById(`prev-${i}`);
+  if(!el)return;
+  if(card.num==='02'||card.num==='10'||card.num==='12'||card.num==='13'||card.num==='11'||card.num==='17'){
+    el.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;height:100%;gap:6px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3)"><span style="color:var(--gold)">⬤</span> Interactive · Click to explore</div>`;
+  } else {
+    el.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;height:100%;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3)">Click to explore →</div>`;
+  }
+}
+
+function openModal(idx){
+  const card=CARDS[idx];
+  const cat=CAT[card.cat];
+  activeModal=idx;
+  document.getElementById('m-num').textContent=`№ ${card.num} of 15`;
+  document.getElementById('m-title').textContent=card.title;
+  document.getElementById('m-bdgs').innerHTML='<span class="cbdg" style="background:'+cat.bg+';color:'+cat.c+'">'+cat.l+'</span>'+(card.interactive?'<span class="cbdg" style="background:rgba(14,165,201,0.12);color:#0EA5C9">Interactive</span>':'');
+  const body=document.getElementById('m-body');
+  body.innerHTML='';
+  const interactiveEl=document.createElement('div');
+  interactiveEl.style.marginBottom='14px';
+  body.appendChild(interactiveEl);
+  body.insertAdjacentHTML('beforeend','<div style="border-top:1px solid var(--border);padding-top:12px;margin-top:4px"><p style="font-size:12px;color:var(--t2);line-height:1.6">'+card.desc+'</p><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px">'+card.tags.map(t=>'<span class="ctag">'+t+'</span>').join('')+'</div></div>');
+  setTimeout(()=>{
+    try{card.build(interactiveEl);}catch(e){interactiveEl.innerHTML=`<div style="padding:20px;text-align:center;color:var(--t3);font-size:12px">Click "Copy prompt" and paste into Claude to rebuild this visualization.</div>`;}
+  },50);
+  document.getElementById('overlay').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('show');
+  document.body.style.overflow='';
+  activeModal=null;
+}
+
+function closeIfOut(e){if(e.target===document.getElementById('overlay'))closeModal();}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+let cpTimer;
+function copyPr(){
+  if(activeModal===null)return;
+  const p=CARDS[activeModal].prompt;
+  navigator.clipboard.writeText(p).then(()=>{
+    const btn=document.getElementById('cpbtn');
+    btn.textContent='✓ Copied';btn.classList.add('ok');
+    clearTimeout(cpTimer);cpTimer=setTimeout(()=>{btn.textContent='Copy prompt ↗';btn.classList.remove('ok');},2000);
+    showToast('Prompt copied — paste into Claude to rebuild the full version');
+  });
+}
+
+let tTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('tmsg').textContent=msg;
+  t.classList.add('show');
+  clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+function setF(cat,btn){
+  activeFilter=cat;
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  doFilter();
+}
+
+function doFilter(){
+  const s=document.getElementById('srch').value.toLowerCase().trim();
+  const cards=document.querySelectorAll('.card');
+  let v=0;
+  cards.forEach(c=>{
+    const mc=activeFilter==='all'||c.dataset.cat===activeFilter;
+    const ms=!s||c.dataset.title.includes(s)||c.dataset.tags.includes(s)||c.dataset.desc.includes(s);
+    const show=mc&&ms;
+    c.classList.toggle('hidden',!show);
+    if(show)v++;
+  });
+  document.getElementById('rcount').textContent=v;
+}
+
+buildGrid();
+
+function toggleTheme(){
+  const isLight=document.body.classList.toggle('light');
+  document.getElementById('themeBtn').innerHTML=isLight?'&#9790; Dark':'&#9788; Light';
+}
+</script>
+</body>
+</html>
